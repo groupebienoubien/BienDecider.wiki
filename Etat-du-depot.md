@@ -86,6 +86,7 @@ Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur (
 | `/` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/page.tsx) |
 | `/prospection` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/prospection/page.tsx) |
 | `/rapport` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/rapport/page.tsx) |
+| `/signup` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/signup/page.tsx) |
 | `/site/[slug]` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/site/[slug]/page.tsx) |
 
 ## Routes API
@@ -105,6 +106,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/audit-findings` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/audit-findings/route.ts) |
 | `/api/auth/login` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/login/route.ts) |
 | `/api/auth/logout` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/logout/route.ts) |
+| `/api/auth/signup` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/signup/route.ts) |
 | `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
 | `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
 | `/api/co-ceo/plan` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/plan/route.ts) |
