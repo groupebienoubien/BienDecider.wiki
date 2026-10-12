@@ -124,6 +124,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/oauth/google/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/google/start/route.ts) |
 | `/api/oauth/meta/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/callback/route.ts) |
 | `/api/oauth/meta/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/start/route.ts) |
+| `/api/onboarding/interpret` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/onboarding/interpret/route.ts) |
 | `/api/proposals/[id]/execute` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/execute/route.ts) |
 | `/api/proposals/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/route.ts) |
 | `/api/proposals` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/route.ts) |
