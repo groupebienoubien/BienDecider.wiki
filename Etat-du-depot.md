@@ -133,11 +133,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 35 | id, ownerEmail, passwordHash, failedLoginAttempts, lockedUntil, name, trade, servingArea, … |
+| `Company` | 36 | id, ownerEmail, passwordHash, failedLoginAttempts, lockedUntil, name, trade, servingArea, … |
 | `Lead` | 17 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 9 | id, companyId, company, agent, model, inputTokens, outputTokens, costUsd, … |
 | `ActionPlanItem` | 11 | id, companyId, company, agent, title, rationale, timing, status, … |
@@ -147,6 +147,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `AgentProposal` | 15 | id, companyId, company, agent, kind, title, content, status, … |
 | `ExecutionLog` | 6 | id, proposalId, proposal, executedAt, result, detail |
 | `DelegationRiskSetting` | 6 | id, actionKind, riskLevel, updatedBy, updatedAt, createdAt |
+| `UncoveredRequest` | 7 | id, companyId, company, request, closestAlternative, source, createdAt |
 
 ## Variables d'environnement lues par le code
 
