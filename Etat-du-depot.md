@@ -79,6 +79,7 @@ Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur (
 | `/connexions` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/connexions/page.tsx) |
 | `/dashboard` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/dashboard/page.tsx) |
 | `/diagnostic` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/diagnostic/page.tsx) |
+| `/entreprise` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/entreprise/page.tsx) |
 | `/equipe` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/equipe/page.tsx) |
 | `/login` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/login/page.tsx) |
 | `/mentions-legales` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/mentions-legales/page.tsx) |
@@ -112,7 +113,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/co-ceo/plan` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/plan/route.ts) |
 | `/api/companies/direction` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/direction/route.ts) |
 | `/api/companies/outreach` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/outreach/route.ts) |
-| `/api/companies` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
+| `/api/companies` | PATCH, GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
 | `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
 | `/api/gmail/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/disconnect/route.ts) |
 | `/api/gmail/send` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/send/route.ts) |
