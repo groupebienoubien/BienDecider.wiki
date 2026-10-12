@@ -25,6 +25,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:gmail` | `playwright test tests/gmail.spec.ts --workers=1` |
 | `npm run test:delegation` | `playwright test tests/delegation.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
+| `npm run test:database-url` | `node --experimental-strip-types --test tests/database-url.test.mjs` |
 | `npm run postinstall` | `prisma generate` |
 
 ## Workflows GitHub Actions
@@ -146,7 +147,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 
 Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `.env` local, jamais dans le dépôt.
 
-`ADMIN_EMAILS`, `CRON_SECRET`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `META_APP_ID`, `META_APP_SECRET`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
+`ADMIN_EMAILS`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `META_APP_ID`, `META_APP_SECRET`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
 
 ## Tests
 
