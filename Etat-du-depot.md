@@ -24,6 +24,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:brand` | `playwright test tests/brand.spec.ts --workers=1` |
 | `npm run test:gmail` | `playwright test tests/gmail.spec.ts --workers=1` |
 | `npm run test:delegation` | `playwright test tests/delegation.spec.ts --workers=1` |
+| `npm run test:engine` | `playwright test tests/engine.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
 | `npm run test:database-url` | `node --experimental-strip-types --test tests/database-url.test.mjs` |
 | `npm run postinstall` | `prisma generate` |
@@ -155,4 +156,4 @@ Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `
 
 ## Tests
 
-[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
+[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
