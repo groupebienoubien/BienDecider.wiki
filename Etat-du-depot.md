@@ -131,7 +131,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
@@ -142,7 +142,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `ChatMessage` | 6 | id, companyId, company, role, content, createdAt |
 | `AuditFinding` | 10 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
-| `AgentProposal` | 14 | id, companyId, company, agent, kind, title, content, status, … |
+| `AgentProposal` | 15 | id, companyId, company, agent, kind, title, content, status, … |
 | `ExecutionLog` | 6 | id, proposalId, proposal, executedAt, result, detail |
 | `DelegationRiskSetting` | 6 | id, actionKind, riskLevel, updatedBy, updatedAt, createdAt |
 
