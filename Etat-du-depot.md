@@ -4,10 +4,10 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 
 | Composant | Version |
 |---|---|
-| `next` | 16.3.8 |
-| `react` | 19.2.8 |
+| `next` | 16.4.0 |
+| `react` | 19.3.0 |
 | `prisma` | 7.10.0 |
-| `@anthropic-ai/sdk` | 0.131.0 |
+| `@anthropic-ai/sdk` | 0.132.1 |
 | `@playwright/test` | 1.64.0 |
 | `typescript` | 5 |
 
