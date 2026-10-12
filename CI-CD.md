@@ -1,10 +1,10 @@
-> Page générée depuis [`docs/ci-cd.md`](https://github.com/BienOuBien13/BienDecider/blob/main/docs/ci-cd.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
+> Page générée depuis [`docs/ci-cd.md`](https://github.com/groupebienoubien/BienDecider/blob/main/docs/ci-cd.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
 
 # CI/CD BienDecider : prototype à deux développeurs
 
 ## En une minute
 
-**Une seule version partagée** : https://www.biendecider.com, hébergée par le projet Vercel `pepito`, avec sa base PostgreSQL actuelle. Vercel appelle cet environnement **Production**, même si le produit reste un prototype. Pas de staging, pas de branche `develop`. La CI teste sur une base jetable, recréée à chaque exécution.
+**Une seule version partagée** : https://www.biendecider.com, hébergée par le projet Vercel `bien-decider`, avec sa base PostgreSQL actuelle. Vercel appelle cet environnement **Production**, même si le produit reste un prototype. Pas de staging, pas de branche `develop`. La CI teste sur une base jetable, recréée à chaque exécution.
 
 **Le parcours de chaque changement :**
 
@@ -26,17 +26,18 @@ Les branches de travail ne sont pas déployées par Vercel : `vercel.json` désa
 | Fusion ou push sur `main` | GitHub Actions | Les mêmes contrôles, pour détecter une régression sur la branche partagée |
 | Fusion ou push sur `main` | Intégration GitHub de Vercel | Installation, migrations si activées, build et publication sur le domaine du prototype |
 | Déploiement Production réussi | GitHub Actions, workflow `Smoke test` | `/api/health` sert le commit déployé et la base répond, puis `test:brand` en lecture seule sur le domaine ; une Issue est ouverte en cas d'échec |
-| Fusion ou push sur `main` | GitHub Actions, workflow `Wiki` | Régénère le [wiki](https://github.com/BienOuBien13/BienDecider/wiki) depuis `wiki/`, `docs/` et le code ; `Checks` vérifie avant fusion que les pages se construisent et que les liens relatifs des guides pointent vers des fichiers existants |
+| Fusion ou push sur `main` | GitHub Actions, workflow `Wiki` | Régénère le [wiki](https://github.com/groupebienoubien/BienDecider/wiki) depuis `wiki/`, `docs/` et le code ; `Checks` vérifie avant fusion que les pages se construisent et que les liens relatifs des guides pointent vers des fichiers existants |
 | Chaque lundi | Dependabot | Une PR groupée de mises à jour npm mineures et correctives, une pour les actions GitHub |
 | Relance manuelle | GitHub > Actions > CI ou Smoke test > Run workflow | Contrôles seulement, aucun déploiement ni changement de base |
 
-Workflows : [ci.yml](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/ci.yml), [codeql.yml](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/codeql.yml), [smoke.yml](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/smoke.yml). Mises à jour : [dependabot.yml](https://github.com/BienOuBien13/BienDecider/blob/main/.github/dependabot.yml). Déploiement : [../vercel.json](https://github.com/BienOuBien13/BienDecider/blob/main/vercel.json).
+Workflows : [ci.yml](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/ci.yml), [codeql.yml](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/codeql.yml), [smoke.yml](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/smoke.yml). Mises à jour : [dependabot.yml](https://github.com/groupebienoubien/BienDecider/blob/main/.github/dependabot.yml). Déploiement : [../vercel.json](https://github.com/groupebienoubien/BienDecider/blob/main/vercel.json).
 
 Un seul job CI obligatoire, cache du téléchargement npm et annulation des anciennes exécutions sur la même PR. Timeout de 15 minutes. Aucun appel IA ni secret GitHub à fournir.
 
 La CI démarre un PostgreSQL de service, vide à chaque exécution, **jamais la base du prototype**. Elle y applique toutes les migrations de `prisma/migrations`, puis vérifie que `schema.prisma` ne contient aucun changement absent des migrations. Les valeurs `DATABASE_URL` et `SESSION_SECRET` du workflow sont factices et ne servent qu'à cette base.
 
 Les tests `test:gmail`, `test:delegation` et ceux de l'import du backlog tournent sans réseau. L'application compilée est ensuite démarrée dans le job : `test:brand` vérifie les pages publiques, `test:ux` les parcours connectés, avec des entreprises fictives créées dans la base jetable et des appels agents simulés, et `test:security` le refus des cookies falsifiés sur chaque route, le verrouillage après cinq échecs et l'isolation entre deux entreprises. **Toute nouvelle route API doit être déclarée dans `tests/security.spec.ts`**, sinon `Checks` échoue. Le build inclut TypeScript : pas de second typecheck. **Les avertissements ESLint bloquent** (`--max-warnings 0`). En cas d'échec, captures et journal de l'application sont joints à l'exécution.
+Les tests `test:gmail`, `test:delegation` et ceux de l'import du backlog tournent sans réseau. L'application compilée est ensuite démarrée dans le job : `test:brand` vérifie les pages publiques et `test:ux` les parcours connectés, avec des entreprises fictives créées dans la base jetable et des appels agents simulés. Le build inclut TypeScript : pas de second typecheck. **Les avertissements ESLint bloquent** (`--max-warnings 0`). En cas d'échec, captures et journal de l'application sont joints à l'exécution.
 
 ## Réglages à faire une seule fois
 
@@ -44,15 +45,15 @@ Ces réglages de comptes ne sont pas appliqués par les fichiers du dépôt. Un 
 
 ### GitHub
 
-1. Donner aux deux développeurs l'accès au dépôt `BienOuBien13/BienDecider` et vérifier que GitHub Actions est autorisé.
-2. Importer le ruleset versionné [../.github/rulesets/main.json](https://github.com/BienOuBien13/BienDecider/blob/main/.github/rulesets/main.json) : **Settings > Rules > Rulesets > New ruleset > Import a ruleset**, ou en ligne de commande avec un compte administrateur :
+1. Donner aux deux développeurs l'accès au dépôt `groupebienoubien/BienDecider` et vérifier que GitHub Actions est autorisé.
+2. Importer le ruleset versionné [../.github/rulesets/main.json](https://github.com/groupebienoubien/BienDecider/blob/main/.github/rulesets/main.json) : **Settings > Rules > Rulesets > New ruleset > Import a ruleset**, ou en ligne de commande avec un compte administrateur :
 
    ```bash
-   gh api -X POST repos/BienOuBien13/BienDecider/rulesets --input .github/rulesets/main.json
+   gh api -X POST repos/groupebienoubien/BienDecider/rulesets --input .github/rulesets/main.json
    ```
 
    Il impose sur `main` : pull request obligatoire, contrôle **`Checks`** requis sur une branche à jour, fusion par squash uniquement, force-push et suppression interdits, aucun bypass, y compris pour les administrateurs.
-3. Le ruleset garde **0 approbation obligatoire** en général, mais exige l'approbation d'un propriétaire de code pour les chemins listés dans [../.github/CODEOWNERS](https://github.com/BienOuBien13/BienDecider/blob/main/.github/CODEOWNERS) : base de données, CI et déploiement, authentification et OAuth, actions externes. L'auteur ne peut pas approuver sa propre PR : sur ces chemins, c'est donc toujours l'autre développeur qui valide.
+3. Le ruleset garde **0 approbation obligatoire** en général, mais exige l'approbation d'un propriétaire de code pour les chemins listés dans [../.github/CODEOWNERS](https://github.com/groupebienoubien/BienDecider/blob/main/.github/CODEOWNERS) : base de données, CI et déploiement, authentification et OAuth, actions externes. L'auteur ne peut pas approuver sa propre PR : sur ces chemins, c'est donc toujours l'autre développeur qui valide.
 4. Dans **Settings > General**, n'autoriser que **Squash merging** et activer la suppression automatique des branches fusionnées.
 5. Dans **Settings > Advanced Security**, activer **Secret scanning**, **Push protection** et les **alertes Dependabot** (gratuits sur un dépôt public).
 
@@ -62,7 +63,7 @@ Si les protections ne sont pas disponibles avec le forfait/visibilité du dépô
 
 ### Vercel
 
-1. Conserver un seul projet `pepito`, connecté au dépôt, avec **Production Branch = main**. Selon l'interface, ce réglage se trouve dans **Settings > Environments > Production** ou dans la configuration Git.
+1. Conserver un seul projet `bien-decider`, connecté au dépôt, avec **Production Branch = main**. Selon l'interface, ce réglage se trouve dans **Settings > Environments > Production** ou dans la configuration Git.
 2. Utiliser Node.js **24.x** comme dans la CI. La commande de build est fixée par `vercel.json` (`npm run vercel-build`) ; aucun appel à `prisma db push` dans les commandes Vercel.
 3. Conserver le domaine et les variables actuelles dans **Production**. Aucun token Vercel ni credential PostgreSQL/Google/Anthropic n'est nécessaire dans GitHub Actions.
 4. Vérifier que les commits des deux développeurs sont autorisés par Vercel : leur email Git doit être associé à leur compte GitHub. Selon le plan Vercel, un accès à l'équipe ou un plan compatible peut être requis pour le second auteur ; un accès GitHub seul ne le garantit pas.
@@ -106,11 +107,11 @@ Pour `test:brand`, lancer le serveur et Chromium comme indiqué dans [../README.
 
 ### 3. Relire et fusionner
 
-L'autre développeur fait une relecture courte et approuve. Si la PR touche un chemin de [CODEOWNERS](https://github.com/BienOuBien13/BienDecider/blob/main/.github/CODEOWNERS), GitHub bloque la fusion tant qu'il n'a pas approuvé. Attendre **Checks vert** ; si `main` a évolué, mettre à jour la branche via GitHub, résoudre les conflits et attendre la nouvelle CI. Fusionner avec **Squash and merge**. Le développeur qui fusionne vérifie que le workflow **Smoke test** passe après le déploiement, puis le parcours touché sur le domaine. Le second repart de `main` à jour pour son prochain changement.
+L'autre développeur fait une relecture courte et approuve. Si la PR touche un chemin de [CODEOWNERS](https://github.com/groupebienoubien/BienDecider/blob/main/.github/CODEOWNERS), GitHub bloque la fusion tant qu'il n'a pas approuvé. Attendre **Checks vert** ; si `main` a évolué, mettre à jour la branche via GitHub, résoudre les conflits et attendre la nouvelle CI. Fusionner avec **Squash and merge**. Le développeur qui fusionne vérifie que le workflow **Smoke test** passe après le déploiement, puis le parcours touché sur le domaine. Le second repart de `main` à jour pour son prochain changement.
 
 ### 4. Délégation en cas d'indisponibilité
 
-**Décision prototype du 2026-10-10, restreinte le même jour aux zones non sensibles :** délégation permanente et réciproque après **4 secondes** sans réponse à la demande de relecture, ou dès qu'une indisponibilité est annoncée, **pour tout changement qui ne touche aucun chemin de [CODEOWNERS](https://github.com/BienOuBien13/BienDecider/blob/main/.github/CODEOWNERS)**. Aucun bypass de CI ni push direct sur `main`. Sur ces changements, la relecture peut avoir lieu après la fusion.
+**Décision prototype du 2026-10-10, restreinte le même jour aux zones non sensibles :** délégation permanente et réciproque après **4 secondes** sans réponse à la demande de relecture, ou dès qu'une indisponibilité est annoncée, **pour tout changement qui ne touche aucun chemin de [CODEOWNERS](https://github.com/groupebienoubien/BienDecider/blob/main/.github/CODEOWNERS)**. Aucun bypass de CI ni push direct sur `main`. Sur ces changements, la relecture peut avoir lieu après la fusion.
 
 | Situation | Qui valide/fusionne ? |
 |---|---|
@@ -158,7 +159,7 @@ Commiter `schema.prisma` et le dossier de migration généré dans la même PR. 
 
 **Retour arrière d'une migration.** Ne jamais modifier ni supprimer une migration déjà appliquée : corriger par une nouvelle migration, dans une PR. Si `migrate deploy` échoue en cours de route, le build s'arrête ; corriger la cause, puis marquer la migration avec `npx prisma migrate resolve --rolled-back <nom>` avant de relancer. Si des données ont été perdues, seule la restauration de la sauvegarde de l'hébergeur les ramène : le rollback Vercel ne restaure que le code.
 
-**Application au déploiement.** Le build Vercel de production lance [scripts/migrate-on-deploy.cjs](https://github.com/BienOuBien13/BienDecider/blob/main/scripts/migrate-on-deploy.cjs), qui exécute `prisma migrate deploy` uniquement si la variable Vercel `MIGRATE_ON_DEPLOY` vaut `1`. Une migration en échec arrête le build : la version précédente reste servie.
+**Application au déploiement.** Le build Vercel de production lance [scripts/migrate-on-deploy.cjs](https://github.com/groupebienoubien/BienDecider/blob/main/scripts/migrate-on-deploy.cjs), qui exécute `prisma migrate deploy` uniquement si la variable Vercel `MIGRATE_ON_DEPLOY` vaut `1`. Une migration en échec arrête le build : la version précédente reste servie.
 
 **Activation, à faire une seule fois par le développeur désigné.** La base actuelle a été créée avec `db push` et ne connaît pas encore l'historique des migrations. Avec la `DATABASE_URL` de production dans le terminal, sans la partager :
 

@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/agents-roster.md`](https://github.com/BienOuBien13/BienDecider/blob/main/docs/agents-roster.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
+> Page générée depuis [`docs/agents-roster.md`](https://github.com/groupebienoubien/BienDecider/blob/main/docs/agents-roster.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
 
 # Roster des agents produit (V1)
 

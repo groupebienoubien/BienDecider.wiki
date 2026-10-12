@@ -1,8 +1,8 @@
-> Page générée depuis [`docs/domain-email-setup.md`](https://github.com/BienOuBien13/BienDecider/blob/main/docs/domain-email-setup.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
+> Page générée depuis [`docs/domain-email-setup.md`](https://github.com/groupebienoubien/BienDecider/blob/main/docs/domain-email-setup.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
 
 # BienDecider : domaine OVH, Vercel et contact
 
-Décision du 2026-10-09 : marque BienDecider, URL de référence `https://www.biendecider.com`, contact `contact@biendecider.com`. Le dépôt et le projet Vercel restent `pepito`.
+Décision du 2026-10-09 : marque BienDecider, URL de référence `https://www.biendecider.com`, contact `contact@biendecider.com`. Depuis le 2026-10-11, le dépôt est `groupebienoubien/BienDecider` et le projet Vercel `bien-decider`.
 
 ## Statut
 

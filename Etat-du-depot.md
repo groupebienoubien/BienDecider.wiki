@@ -31,17 +31,17 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 
 | Workflow | Déclencheurs |
 |---|---|
-| [Backlog Issues](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/backlog.yml) | `push`, `workflow_dispatch` |
-| [CI](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/ci.yml) | `pull_request`, `push`, `workflow_dispatch` |
-| [CodeQL](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/codeql.yml) | `pull_request`, `push`, `schedule`, `workflow_dispatch` |
-| [Delegation policy](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/delegation-policy.yml) | `push`, `workflow_dispatch` |
-| [Delegation risk progress](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/delegation-risk-progress.yml) | `push`, `workflow_dispatch` |
-| [Smoke test](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/smoke.yml) | `deployment_status`, `workflow_dispatch` |
-| [Wiki](https://github.com/BienOuBien13/BienDecider/blob/main/.github/workflows/wiki.yml) | `push`, `workflow_dispatch` |
+| [Backlog Issues](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/backlog.yml) | `push`, `workflow_dispatch` |
+| [CI](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/ci.yml) | `pull_request`, `push`, `workflow_dispatch` |
+| [CodeQL](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/codeql.yml) | `pull_request`, `push`, `schedule`, `workflow_dispatch` |
+| [Delegation policy](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/delegation-policy.yml) | `push`, `workflow_dispatch` |
+| [Delegation risk progress](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/delegation-risk-progress.yml) | `push`, `workflow_dispatch` |
+| [Smoke test](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/smoke.yml) | `deployment_status`, `workflow_dispatch` |
+| [Wiki](https://github.com/groupebienoubien/BienDecider/blob/main/.github/workflows/wiki.yml) | `push`, `workflow_dispatch` |
 
 ## Fichiers à relecture obligatoire
 
-Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur ([CODEOWNERS](https://github.com/BienOuBien13/BienDecider/blob/main/.github/CODEOWNERS)).
+Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur ([CODEOWNERS](https://github.com/groupebienoubien/BienDecider/blob/main/.github/CODEOWNERS)).
 
 | Chemin | Propriétaires |
 |---|---|
@@ -70,22 +70,22 @@ Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur (
 
 | Adresse | Code |
 |---|---|
-| `/admin` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/admin/page.tsx) |
-| `/admin/risques` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/admin/risques/page.tsx) |
-| `/cgu` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/cgu/page.tsx) |
-| `/cockpit` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/cockpit/page.tsx) |
-| `/confidentialite` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/confidentialite/page.tsx) |
-| `/connexions` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/connexions/page.tsx) |
-| `/dashboard` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/dashboard/page.tsx) |
-| `/diagnostic` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/diagnostic/page.tsx) |
-| `/equipe` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/equipe/page.tsx) |
-| `/login` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/login/page.tsx) |
-| `/mentions-legales` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/mentions-legales/page.tsx) |
-| `/onboarding` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/onboarding/page.tsx) |
-| `/` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/page.tsx) |
-| `/prospection` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/prospection/page.tsx) |
-| `/rapport` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/rapport/page.tsx) |
-| `/site/[slug]` | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/site/[slug]/page.tsx) |
+| `/admin` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/admin/page.tsx) |
+| `/admin/risques` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/admin/risques/page.tsx) |
+| `/cgu` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/cgu/page.tsx) |
+| `/cockpit` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/cockpit/page.tsx) |
+| `/confidentialite` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/confidentialite/page.tsx) |
+| `/connexions` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/connexions/page.tsx) |
+| `/dashboard` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/dashboard/page.tsx) |
+| `/diagnostic` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/diagnostic/page.tsx) |
+| `/equipe` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/equipe/page.tsx) |
+| `/login` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/login/page.tsx) |
+| `/mentions-legales` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/mentions-legales/page.tsx) |
+| `/onboarding` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/onboarding/page.tsx) |
+| `/` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/page.tsx) |
+| `/prospection` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/prospection/page.tsx) |
+| `/rapport` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/rapport/page.tsx) |
+| `/site/[slug]` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/site/[slug]/page.tsx) |
 
 ## Routes API
 
@@ -93,41 +93,41 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 | Route | Méthodes | Code |
 |---|---|---|
-| `/api/action-plan/[id]/launch` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/action-plan/[id]/launch/route.ts) |
-| `/api/action-plan/[id]` | PATCH | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/action-plan/[id]/route.ts) |
-| `/api/action-plan` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/action-plan/route.ts) |
-| `/api/admin/companies/[id]` | DELETE | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/admin/companies/[id]/route.ts) |
-| `/api/admin/delegation-risk` | GET, PATCH | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/admin/delegation-risk/route.ts) |
-| `/api/agents/contenu/run` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/agents/contenu/run/route.ts) |
-| `/api/agents/demarchage/run` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/agents/demarchage/run/route.ts) |
-| `/api/agents/marketing/run` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/agents/marketing/run/route.ts) |
-| `/api/audit-findings` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/audit-findings/route.ts) |
-| `/api/auth/login` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/auth/login/route.ts) |
-| `/api/auth/logout` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/auth/logout/route.ts) |
-| `/api/co-ceo/message` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
-| `/api/co-ceo/messages` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
-| `/api/co-ceo/plan` | GET, POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/co-ceo/plan/route.ts) |
-| `/api/companies/direction` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/companies/direction/route.ts) |
-| `/api/companies/outreach` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/companies/outreach/route.ts) |
-| `/api/companies` | GET, POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/companies/route.ts) |
-| `/api/cron/weekly-review` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
-| `/api/gmail/disconnect` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/gmail/disconnect/route.ts) |
-| `/api/gmail/send` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/gmail/send/route.ts) |
-| `/api/health` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/health/route.ts) |
-| `/api/leads/[id]` | PATCH | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/leads/[id]/route.ts) |
-| `/api/oauth/gmail/callback` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/oauth/gmail/callback/route.ts) |
-| `/api/oauth/gmail/start` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/oauth/gmail/start/route.ts) |
-| `/api/oauth/google/callback` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/oauth/google/callback/route.ts) |
-| `/api/oauth/google/start` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/oauth/google/start/route.ts) |
-| `/api/oauth/meta/callback` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/oauth/meta/callback/route.ts) |
-| `/api/oauth/meta/start` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/oauth/meta/start/route.ts) |
-| `/api/proposals/[id]/execute` | POST | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/proposals/[id]/execute/route.ts) |
-| `/api/proposals/[id]` | PATCH | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/proposals/[id]/route.ts) |
-| `/api/proposals` | GET | [source](https://github.com/BienOuBien13/BienDecider/blob/main/src/app/api/proposals/route.ts) |
+| `/api/action-plan/[id]/launch` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/action-plan/[id]/launch/route.ts) |
+| `/api/action-plan/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/action-plan/[id]/route.ts) |
+| `/api/action-plan` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/action-plan/route.ts) |
+| `/api/admin/companies/[id]` | DELETE | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/companies/[id]/route.ts) |
+| `/api/admin/delegation-risk` | GET, PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/delegation-risk/route.ts) |
+| `/api/agents/contenu/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/contenu/run/route.ts) |
+| `/api/agents/demarchage/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/demarchage/run/route.ts) |
+| `/api/agents/marketing/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/marketing/run/route.ts) |
+| `/api/audit-findings` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/audit-findings/route.ts) |
+| `/api/auth/login` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/login/route.ts) |
+| `/api/auth/logout` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/logout/route.ts) |
+| `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
+| `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
+| `/api/co-ceo/plan` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/plan/route.ts) |
+| `/api/companies/direction` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/direction/route.ts) |
+| `/api/companies/outreach` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/outreach/route.ts) |
+| `/api/companies` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
+| `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
+| `/api/gmail/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/disconnect/route.ts) |
+| `/api/gmail/send` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/send/route.ts) |
+| `/api/health` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/health/route.ts) |
+| `/api/leads/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/leads/[id]/route.ts) |
+| `/api/oauth/gmail/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/gmail/callback/route.ts) |
+| `/api/oauth/gmail/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/gmail/start/route.ts) |
+| `/api/oauth/google/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/google/callback/route.ts) |
+| `/api/oauth/google/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/google/start/route.ts) |
+| `/api/oauth/meta/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/callback/route.ts) |
+| `/api/oauth/meta/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/start/route.ts) |
+| `/api/proposals/[id]/execute` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/execute/route.ts) |
+| `/api/proposals/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/route.ts) |
+| `/api/proposals` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/route.ts) |
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/BienOuBien13/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
@@ -150,4 +150,4 @@ Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `
 
 ## Tests
 
-[brand.spec.ts](https://github.com/BienOuBien13/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/BienOuBien13/BienDecider/blob/main/tests/delegation.spec.ts), [gmail.spec.ts](https://github.com/BienOuBien13/BienDecider/blob/main/tests/gmail.spec.ts), [security.spec.ts](https://github.com/BienOuBien13/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/BienOuBien13/BienDecider/blob/main/tests/user-journey.spec.ts)
+[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)

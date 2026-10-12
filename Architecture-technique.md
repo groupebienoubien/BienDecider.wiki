@@ -1,4 +1,4 @@
-> Page générée depuis [`docs/architecture-technique.md`](https://github.com/BienOuBien13/BienDecider/blob/main/docs/architecture-technique.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
+> Page générée depuis [`docs/architecture-technique.md`](https://github.com/groupebienoubien/BienDecider/blob/main/docs/architecture-technique.md). Pour la corriger, modifier ce fichier dans une PR : toute modification faite ici est écrasée.
 
 # Architecture technique (V1) — rôle CTO
 

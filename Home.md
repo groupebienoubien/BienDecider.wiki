@@ -11,7 +11,7 @@ Ce wiki sert à s'y retrouver sans demander à personne. Il est **généré depu
 | Faire une modification et la mettre en ligne | [Aide-mémoire](Aide-memoire), puis [CI/CD](CI-CD) pour le détail |
 | Savoir ce qui existe aujourd'hui dans le code : pages, routes, tables, commandes, variables | [État du dépôt](Etat-du-depot) |
 | Comprendre comment les agents travaillent ensemble | [Architecture](Architecture) et [Agents](Agents) |
-| Choisir quoi faire ensuite, ou voir qui fait quoi | [Suivi des US](Suivi-des-US) et les [Issues](https://github.com/BienOuBien13/BienDecider/issues) |
+| Choisir quoi faire ensuite, ou voir qui fait quoi | [Suivi des US](Suivi-des-US) et les [Issues](https://github.com/groupebienoubien/BienDecider/issues) |
 | Voir la trajectoire produit par domaine | [Domaines](Domaines) et [Backlog](Backlog) |
 | Réagir à un incident en production | [Aide-mémoire, section incident](Aide-memoire#un-problème-en-production) |
 | Régler les niveaux de risque des actions | [Risques de délégation](Risques-de-delegation) |
@@ -31,18 +31,18 @@ Ce wiki sert à s'y retrouver sans demander à personne. Il est **généré depu
 
 | Quoi | Où |
 |---|---|
-| Code et guides | [github.com/BienOuBien13/BienDecider](https://github.com/BienOuBien13/BienDecider) |
-| Travail à faire et décisions | [Issues](https://github.com/BienOuBien13/BienDecider/issues) |
-| Changements en cours de relecture | [Pull requests](https://github.com/BienOuBien13/BienDecider/pulls) |
-| Résultat des contrôles automatiques | [Actions](https://github.com/BienOuBien13/BienDecider/actions) |
-| Alertes de sécurité et de dépendances | [Security](https://github.com/BienOuBien13/BienDecider/security) |
-| Mise en ligne, logs, variables, rollback | Projet Vercel `pepito` |
+| Code et guides | [github.com/groupebienoubien/BienDecider](https://github.com/groupebienoubien/BienDecider) |
+| Travail à faire et décisions | [Issues](https://github.com/groupebienoubien/BienDecider/issues) |
+| Changements en cours de relecture | [Pull requests](https://github.com/groupebienoubien/BienDecider/pulls) |
+| Résultat des contrôles automatiques | [Actions](https://github.com/groupebienoubien/BienDecider/actions) |
+| Alertes de sécurité et de dépendances | [Security](https://github.com/groupebienoubien/BienDecider/security) |
+| Mise en ligne, logs, variables, rollback | Projet Vercel `bien-decider` |
 | Données | Base PostgreSQL du prototype, accessible depuis le projet Vercel |
 
 ## Corriger une page
 
 Ne modifie pas le wiki directement : la prochaine fusion écraserait ta modification. Chaque page indique en tête le fichier dont elle vient. Modifie ce fichier dans une PR ; le wiki se met à jour à la fusion.
 
-- Les guides viennent de [`docs/`](https://github.com/BienOuBien13/BienDecider/tree/main/docs).
-- Cette page d'accueil, le menu et l'aide-mémoire viennent de [`wiki/`](https://github.com/BienOuBien13/BienDecider/tree/main/wiki).
-- La page [État du dépôt](Etat-du-depot) est calculée par [`scripts/build-wiki.cjs`](https://github.com/BienOuBien13/BienDecider/blob/main/scripts/build-wiki.cjs) : elle se corrige en corrigeant le code.
+- Les guides viennent de [`docs/`](https://github.com/groupebienoubien/BienDecider/tree/main/docs).
+- Cette page d'accueil, le menu et l'aide-mémoire viennent de [`wiki/`](https://github.com/groupebienoubien/BienDecider/tree/main/wiki).
+- La page [État du dépôt](Etat-du-depot) est calculée par [`scripts/build-wiki.cjs`](https://github.com/groupebienoubien/BienDecider/blob/main/scripts/build-wiki.cjs) : elle se corrige en corrigeant le code.
