@@ -23,6 +23,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:ux` | `playwright test tests/user-journey.spec.ts --workers=1` |
 | `npm run test:brand` | `playwright test tests/brand.spec.ts --workers=1` |
 | `npm run test:gmail` | `playwright test tests/gmail.spec.ts --workers=1` |
+| `npm run test:linkedin` | `playwright test tests/linkedin.spec.ts --workers=1` |
 | `npm run test:delegation` | `playwright test tests/delegation.spec.ts --workers=1` |
 | `npm run test:engine` | `playwright test tests/engine.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
@@ -120,10 +121,13 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/gmail/send` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/send/route.ts) |
 | `/api/health` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/health/route.ts) |
 | `/api/leads/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/leads/[id]/route.ts) |
+| `/api/linkedin/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/linkedin/disconnect/route.ts) |
 | `/api/oauth/gmail/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/gmail/callback/route.ts) |
 | `/api/oauth/gmail/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/gmail/start/route.ts) |
 | `/api/oauth/google/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/google/callback/route.ts) |
 | `/api/oauth/google/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/google/start/route.ts) |
+| `/api/oauth/linkedin/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/linkedin/callback/route.ts) |
+| `/api/oauth/linkedin/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/linkedin/start/route.ts) |
 | `/api/oauth/meta/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/callback/route.ts) |
 | `/api/oauth/meta/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/start/route.ts) |
 | `/api/onboarding/interpret` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/onboarding/interpret/route.ts) |
@@ -133,11 +137,12 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 36 | id, ownerEmail, passwordHash, failedLoginAttempts, lockedUntil, name, trade, servingArea, … |
+| `Company` | 37 | id, ownerEmail, passwordHash, failedLoginAttempts, lockedUntil, name, trade, servingArea, … |
+| `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 17 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 9 | id, companyId, company, agent, model, inputTokens, outputTokens, costUsd, … |
 | `ActionPlanItem` | 11 | id, companyId, company, agent, title, rationale, timing, status, … |
@@ -153,8 +158,8 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 
 Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `.env` local, jamais dans le dépôt.
 
-`ADMIN_EMAILS`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `META_APP_ID`, `META_APP_SECRET`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
+`ADMIN_EMAILS`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
 
 ## Tests
 
-[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
+[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [linkedin.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/linkedin.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
