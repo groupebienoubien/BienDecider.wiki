@@ -7,7 +7,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `next` | 16.4.0 |
 | `react` | 19.3.0 |
 | `prisma` | 7.10.0 |
-| `@anthropic-ai/sdk` | 0.132.1 |
+| `@anthropic-ai/sdk` | 0.133.0 |
 | `@playwright/test` | 1.64.0 |
 | `typescript` | 5 |
 
