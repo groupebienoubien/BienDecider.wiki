@@ -28,6 +28,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:delegation` | `playwright test tests/delegation.spec.ts --workers=1` |
 | `npm run test:engine` | `playwright test tests/engine.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
+| `npm run test:session` | `node --experimental-strip-types --test tests/session-token.test.mjs` |
 | `npm run test:database-url` | `node --experimental-strip-types --test tests/database-url.test.mjs` |
 | `npm run postinstall` | `prisma generate` |
 
@@ -111,6 +112,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/audit-findings` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/audit-findings/route.ts) |
 | `/api/auth/login` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/login/route.ts) |
 | `/api/auth/logout` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/logout/route.ts) |
+| `/api/auth/password` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/password/route.ts) |
 | `/api/auth/signup` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/signup/route.ts) |
 | `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
 | `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
@@ -141,11 +143,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 37 | id, ownerEmail, passwordHash, failedLoginAttempts, lockedUntil, name, trade, servingArea, … |
+| `Company` | 38 | id, ownerEmail, passwordHash, sessionVersion, failedLoginAttempts, lockedUntil, name, trade, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 17 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 9 | id, companyId, company, agent, model, inputTokens, outputTokens, costUsd, … |
