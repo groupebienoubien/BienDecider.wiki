@@ -104,8 +104,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/action-plan/[id]/launch` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/action-plan/[id]/launch/route.ts) |
 | `/api/action-plan/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/action-plan/[id]/route.ts) |
 | `/api/action-plan` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/action-plan/route.ts) |
+| `/api/admin/companies/[id]/limits` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/companies/[id]/limits/route.ts) |
 | `/api/admin/companies/[id]` | DELETE | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/companies/[id]/route.ts) |
 | `/api/admin/delegation-risk` | GET, PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/delegation-risk/route.ts) |
+| `/api/agent-runs/[id]` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agent-runs/[id]/route.ts) |
+| `/api/agent-runs` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agent-runs/route.ts) |
 | `/api/agents/contenu/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/contenu/run/route.ts) |
 | `/api/agents/demarchage/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/demarchage/run/route.ts) |
 | `/api/agents/marketing/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/marketing/run/route.ts) |
@@ -143,19 +146,22 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 38 | id, ownerEmail, passwordHash, sessionVersion, failedLoginAttempts, lockedUntil, name, trade, … |
+| `Company` | 46 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailySpendLimitUsd, monthlySpendLimitUsd, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 17 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
-| `UsageEvent` | 9 | id, companyId, company, agent, model, inputTokens, outputTokens, costUsd, … |
-| `ActionPlanItem` | 11 | id, companyId, company, agent, title, rationale, timing, status, … |
+| `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
+| `UsageReservation` | 9 | id, companyId, company, purpose, amountUsd, createdAt, expiresAt, releasedAt, … |
+| `ActionPlanItem` | 12 | id, companyId, company, agent, title, rationale, timing, status, … |
+| `AgentRun` | 24 | id, companyId, company, planItemId, planItem, agent, requestKey, activeDedupeKey, … |
+| `AgentRunAttempt` | 10 | id, companyId, company, agentRunId, agentRun, status, queuedAt, startedAt, … |
 | `ChatMessage` | 6 | id, companyId, company, role, content, createdAt |
-| `AuditFinding` | 10 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
+| `AuditFinding` | 12 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
-| `AgentProposal` | 19 | id, companyId, company, agent, kind, title, content, status, … |
+| `AgentProposal` | 21 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
 | `ExecutionLog` | 6 | id, proposalId, proposal, executedAt, result, detail |
 | `DelegationRiskSetting` | 6 | id, actionKind, riskLevel, updatedBy, updatedAt, createdAt |
 | `UncoveredRequest` | 7 | id, companyId, company, request, closestAlternative, source, createdAt |
