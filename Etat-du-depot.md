@@ -120,6 +120,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
 | `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
 | `/api/co-ceo/plan` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/plan/route.ts) |
+| `/api/companies/delete` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/delete/route.ts) |
 | `/api/companies/direction` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/direction/route.ts) |
 | `/api/companies/outreach` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/outreach/route.ts) |
 | `/api/companies` | PATCH, GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
