@@ -146,7 +146,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
@@ -163,6 +163,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
 | `AgentProposal` | 21 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
 | `ExecutionLog` | 6 | id, proposalId, proposal, executedAt, result, detail |
+| `AuthThrottle` | 3 | key, count, windowStart |
 | `DelegationRiskSetting` | 6 | id, actionKind, riskLevel, updatedBy, updatedAt, createdAt |
 | `UncoveredRequest` | 7 | id, companyId, company, request, closestAlternative, source, createdAt |
 
