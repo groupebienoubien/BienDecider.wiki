@@ -29,7 +29,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:engine` | `playwright test tests/engine.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
 | `npm run test:session` | `node --experimental-strip-types --test tests/session-token.test.mjs` |
-| `npm run test:voice` | `node --experimental-strip-types --test tests/voice.test.mjs tests/chat-stream.test.mjs` |
+| `npm run test:voice` | `node --experimental-strip-types --test tests/voice.test.mjs tests/chat-stream.test.mjs tests/chat-format.test.mjs` |
 | `npm run test:database-url` | `node --experimental-strip-types --test tests/database-url.test.mjs` |
 | `npm run postinstall` | `prisma generate` |
 
