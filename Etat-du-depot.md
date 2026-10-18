@@ -81,6 +81,7 @@ Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur (
 | `/admin/risques` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/admin/risques/page.tsx) |
 | `/cgu` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/cgu/page.tsx) |
 | `/cockpit` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/cockpit/page.tsx) |
+| `/compte` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/compte/page.tsx) |
 | `/confidentialite` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/confidentialite/page.tsx) |
 | `/connexions` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/connexions/page.tsx) |
 | `/dashboard` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/dashboard/page.tsx) |
