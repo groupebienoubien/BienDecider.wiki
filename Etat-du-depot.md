@@ -122,6 +122,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/auth/signup` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/signup/route.ts) |
 | `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
 | `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
+| `/api/co-ceo/pending-actions/[id]` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/pending-actions/[id]/route.ts) |
 | `/api/co-ceo/plan` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/plan/route.ts) |
 | `/api/companies/delete` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/delete/route.ts) |
 | `/api/companies/direction` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/direction/route.ts) |
@@ -150,11 +151,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 46 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailySpendLimitUsd, monthlySpendLimitUsd, … |
+| `Company` | 47 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailySpendLimitUsd, monthlySpendLimitUsd, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -162,7 +163,8 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `ActionPlanItem` | 15 | id, companyId, company, agent, title, rationale, outcome, timing, … |
 | `AgentRun` | 25 | id, companyId, company, planItemId, planItem, agent, requestKey, activeDedupeKey, … |
 | `AgentRunAttempt` | 10 | id, companyId, company, agentRunId, agentRun, status, queuedAt, startedAt, … |
-| `ChatMessage` | 6 | id, companyId, company, role, content, createdAt |
+| `ChatMessage` | 7 | id, companyId, company, role, content, createdAt, pendingActions |
+| `PaulPendingAction` | 11 | id, companyId, company, chatMessageId, chatMessage, type, payload, status, … |
 | `AuditFinding` | 14 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
 | `AgentProposal` | 21 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
