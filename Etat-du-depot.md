@@ -4,11 +4,11 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 
 | Composant | Version |
 |---|---|
-| `next` | 16.4.0 |
-| `react` | 19.3.0 |
-| `prisma` | 7.10.0 |
+| `next` | 16.4.2 |
+| `react` | 19.3.1 |
+| `prisma` | 7.10.1 |
 | `@anthropic-ai/sdk` | 0.133.0 |
-| `@playwright/test` | 1.64.0 |
+| `@playwright/test` | 1.64.1 |
 | `typescript` | 5 |
 
 ## Commandes npm
