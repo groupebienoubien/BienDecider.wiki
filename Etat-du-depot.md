@@ -152,7 +152,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
@@ -161,7 +161,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
 | `UsageReservation` | 9 | id, companyId, company, purpose, amountUsd, createdAt, expiresAt, releasedAt, … |
-| `ActionPlanItem` | 16 | id, companyId, company, agent, title, rationale, outcome, timing, … |
+| `ActionPlanItem` | 17 | id, companyId, company, agent, title, rationale, launchExtras, outcome, … |
 | `AgentRun` | 25 | id, companyId, company, planItemId, planItem, agent, requestKey, activeDedupeKey, … |
 | `AgentRunAttempt` | 10 | id, companyId, company, agentRunId, agentRun, status, queuedAt, startedAt, … |
 | `ChatMessage` | 7 | id, companyId, company, role, content, createdAt, pendingActions |
@@ -183,4 +183,4 @@ Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `
 
 ## Tests
 
-[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [facebook.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/facebook.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [linkedin.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/linkedin.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
+[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine-run-boundaries.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine-run-boundaries.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [facebook.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/facebook.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [linkedin.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/linkedin.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
