@@ -146,28 +146,30 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/oauth/meta/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/meta/start/route.ts) |
 | `/api/onboarding/interpret` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/onboarding/interpret/route.ts) |
 | `/api/proposals/[id]/execute` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/execute/route.ts) |
+| `/api/proposals/[id]/revisions` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/revisions/route.ts) |
 | `/api/proposals/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/route.ts) |
 | `/api/proposals` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/route.ts) |
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 47 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailySpendLimitUsd, monthlySpendLimitUsd, … |
+| `Company` | 48 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailySpendLimitUsd, monthlySpendLimitUsd, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
 | `UsageReservation` | 9 | id, companyId, company, purpose, amountUsd, createdAt, expiresAt, releasedAt, … |
-| `ActionPlanItem` | 15 | id, companyId, company, agent, title, rationale, outcome, timing, … |
+| `ActionPlanItem` | 16 | id, companyId, company, agent, title, rationale, outcome, timing, … |
 | `AgentRun` | 25 | id, companyId, company, planItemId, planItem, agent, requestKey, activeDedupeKey, … |
 | `AgentRunAttempt` | 10 | id, companyId, company, agentRunId, agentRun, status, queuedAt, startedAt, … |
 | `ChatMessage` | 7 | id, companyId, company, role, content, createdAt, pendingActions |
 | `PaulPendingAction` | 11 | id, companyId, company, chatMessageId, chatMessage, type, payload, status, … |
 | `AuditFinding` | 14 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
-| `AgentProposal` | 21 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
+| `AgentProposal` | 22 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
+| `ProposalRevision` | 9 | id, proposalId, proposal, fromVersion, previousContent, source, instruction, agentRunId, … |
 | `ExecutionLog` | 6 | id, proposalId, proposal, executedAt, result, detail |
 | `AuthThrottle` | 3 | key, count, windowStart |
 | `DelegationRiskSetting` | 6 | id, actionKind, riskLevel, updatedBy, updatedAt, createdAt |
