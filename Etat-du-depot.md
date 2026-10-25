@@ -131,6 +131,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/companies/outreach` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/outreach/route.ts) |
 | `/api/companies` | PATCH, GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
 | `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
+| `/api/facebook-page` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook-page/route.ts) |
 | `/api/facebook/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook/disconnect/route.ts) |
 | `/api/facebook/page` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook/page/route.ts) |
 | `/api/gmail/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/disconnect/route.ts) |
@@ -158,11 +159,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 55 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 58 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
