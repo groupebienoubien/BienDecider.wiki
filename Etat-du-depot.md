@@ -28,6 +28,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:linkedin` | `playwright test tests/linkedin.spec.ts --workers=1` |
 | `npm run test:delegation` | `playwright test tests/delegation.spec.ts --workers=1` |
 | `npm run test:engine` | `playwright test tests/engine.spec.ts --workers=1` |
+| `npm run test:sources` | `playwright test tests/sources.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
 | `npm run test:session` | `node --experimental-strip-types --test tests/session-token.test.mjs` |
 | `npm run test:voice` | `node --experimental-strip-types --test tests/voice.test.mjs tests/chat-stream.test.mjs tests/chat-format.test.mjs` |
@@ -134,6 +135,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/facebook/page` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook/page/route.ts) |
 | `/api/gmail/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/disconnect/route.ts) |
 | `/api/gmail/send` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/gmail/send/route.ts) |
+| `/api/google-place` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/google-place/route.ts) |
 | `/api/health` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/health/route.ts) |
 | `/api/leads/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/leads/[id]/route.ts) |
 | `/api/linkedin/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/linkedin/disconnect/route.ts) |
@@ -156,22 +158,23 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 51 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 55 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
 | `UsageReservation` | 9 | id, companyId, company, purpose, amountUsd, createdAt, expiresAt, releasedAt, … |
 | `ActionPlanItem` | 17 | id, companyId, company, agent, title, rationale, launchExtras, outcome, … |
-| `AgentRun` | 25 | id, companyId, company, planItemId, planItem, agent, requestKey, activeDedupeKey, … |
+| `AgentRun` | 26 | id, companyId, company, planItemId, planItem, agent, requestKey, activeDedupeKey, … |
 | `AgentRunAttempt` | 10 | id, companyId, company, agentRunId, agentRun, status, queuedAt, startedAt, … |
 | `ChatMessage` | 7 | id, companyId, company, role, content, createdAt, pendingActions |
 | `PaulPendingAction` | 11 | id, companyId, company, chatMessageId, chatMessage, type, payload, status, … |
 | `SitePhoto` | 10 | id, companyId, company, url, pathname, alt, width, height, … |
 | `AuditFinding` | 14 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
+| `SourceRead` | 12 | id, companyId, company, agentRunId, agentRun, source, target, subject, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
 | `AgentProposal` | 22 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
 | `ProposalRevision` | 9 | id, proposalId, proposal, fromVersion, previousContent, source, instruction, agentRunId, … |
@@ -184,8 +187,8 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 
 Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `.env` local, jamais dans le dépôt.
 
-`ADMIN_EMAILS`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
+`ADMIN_EMAILS`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
 
 ## Tests
 
-[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine-run-boundaries.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine-run-boundaries.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [facebook.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/facebook.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [linkedin.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/linkedin.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
+[brand.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/brand.spec.ts), [delegation.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/delegation.spec.ts), [engine-run-boundaries.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine-run-boundaries.spec.ts), [engine.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/engine.spec.ts), [facebook.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/facebook.spec.ts), [gmail.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/gmail.spec.ts), [linkedin.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/linkedin.spec.ts), [security.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/security.spec.ts), [sources.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/sources.spec.ts), [user-journey.spec.ts](https://github.com/groupebienoubien/BienDecider/blob/main/tests/user-journey.spec.ts)
