@@ -150,14 +150,17 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/proposals/[id]/revisions` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/revisions/route.ts) |
 | `/api/proposals/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/[id]/route.ts) |
 | `/api/proposals` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/proposals/route.ts) |
+| `/api/site/photos/[id]` | DELETE, PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/site/photos/[id]/route.ts) |
+| `/api/site/photos` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/site/photos/route.ts) |
+| `/api/site/republish` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/site/republish/route.ts) |
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 50 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 51 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -167,6 +170,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `AgentRunAttempt` | 10 | id, companyId, company, agentRunId, agentRun, status, queuedAt, startedAt, … |
 | `ChatMessage` | 7 | id, companyId, company, role, content, createdAt, pendingActions |
 | `PaulPendingAction` | 11 | id, companyId, company, chatMessageId, chatMessage, type, payload, status, … |
+| `SitePhoto` | 10 | id, companyId, company, url, pathname, alt, width, height, … |
 | `AuditFinding` | 14 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
 | `AgentProposal` | 22 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
@@ -180,7 +184,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 
 Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `.env` local, jamais dans le dépôt.
 
-`ADMIN_EMAILS`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
+`ADMIN_EMAILS`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
 
 ## Tests
 
