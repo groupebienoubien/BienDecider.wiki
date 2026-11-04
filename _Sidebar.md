@@ -9,14 +9,12 @@
 - [État du dépôt](Etat-du-depot)
 - [Présentation](Presentation)
 - [Architecture](Architecture)
-- [Architecture technique](Architecture-technique)
-- [Agents](Agents)
 
 **Produit**
-- [Domaines](Domaines)
-- [Backlog](Backlog)
-- [Spec contextualisation](Spec-contextualisation)
+- [Cible produit](Cible-produit)
+- [Charte](charte)
 - [Processus de build](Processus-de-build-agentique)
+- [Archives](https://github.com/groupebienoubien/BienDecider/blob/main/docs/archives/README.md)
 
 **Réglages**
 - [Risques de délégation](Risques-de-delegation)
