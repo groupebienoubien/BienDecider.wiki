@@ -93,13 +93,16 @@ Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur (
 | `/equipe` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/equipe/page.tsx) |
 | `/login` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/login/page.tsx) |
 | `/mentions-legales` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/mentions-legales/page.tsx) |
+| `/mot-de-passe-oublie` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/mot-de-passe-oublie/page.tsx) |
 | `/onboarding` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/onboarding/page.tsx) |
 | `/` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/page.tsx) |
 | `/prospection` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/prospection/page.tsx) |
 | `/rapport` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/rapport/page.tsx) |
+| `/reinitialiser` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/reinitialiser/page.tsx) |
 | `/signup` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/signup/page.tsx) |
 | `/site/[slug]` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/site/[slug]/page.tsx) |
 | `/studio/[id]` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/studio/[id]/page.tsx) |
+| `/verifier-email` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/verifier-email/page.tsx) |
 
 ## Routes API
 
@@ -120,10 +123,14 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/agents/demarchage/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/demarchage/run/route.ts) |
 | `/api/agents/marketing/run` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agents/marketing/run/route.ts) |
 | `/api/audit-findings` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/audit-findings/route.ts) |
+| `/api/auth/forgot-password` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/forgot-password/route.ts) |
 | `/api/auth/login` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/login/route.ts) |
 | `/api/auth/logout` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/logout/route.ts) |
 | `/api/auth/password` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/password/route.ts) |
+| `/api/auth/resend-verification` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/resend-verification/route.ts) |
+| `/api/auth/reset-password` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/reset-password/route.ts) |
 | `/api/auth/signup` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/signup/route.ts) |
+| `/api/auth/verify-email` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/verify-email/route.ts) |
 | `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
 | `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
 | `/api/co-ceo/pending-actions/[id]` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/pending-actions/[id]/route.ts) |
@@ -164,11 +171,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 58 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 60 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -189,13 +196,14 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `DelegationRiskSetting` | 6 | id, actionKind, riskLevel, updatedBy, updatedAt, createdAt |
 | `SignupControl` | 5 | id, open, dailyCap, updatedBy, updatedAt |
 | `SignupDay` | 2 | day, count |
+| `EmailToken` | 8 | id, companyId, company, kind, tokenHash, expiresAt, usedAt, createdAt |
 | `UncoveredRequest` | 7 | id, companyId, company, request, closestAlternative, source, createdAt |
 
 ## Variables d'environnement lues par le code
 
 Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `.env` local, jamais dans le dépôt.
 
-`ADMIN_EMAILS`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POOL_MAX`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
+`ADMIN_EMAILS`, `APP_BASE_URL`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POOL_MAX`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SERVICE_MAIL_FROM`, `SERVICE_SMTP_URL`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
 
 ## Tests
 
