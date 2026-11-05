@@ -119,6 +119,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/admin/companies/[id]/suspension` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/companies/[id]/suspension/route.ts) |
 | `/api/admin/delegation-risk` | GET, PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/delegation-risk/route.ts) |
 | `/api/admin/feedback/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/feedback/[id]/route.ts) |
+| `/api/admin/llm-credit` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/llm-credit/route.ts) |
 | `/api/admin/signup-control` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/signup-control/route.ts) |
 | `/api/admin/usage-alerts` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/admin/usage-alerts/route.ts) |
 | `/api/agent-runs/[id]` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/agent-runs/[id]/route.ts) |
@@ -176,7 +177,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
@@ -206,12 +207,14 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `UsageAlertSetting` | 5 | id, companyDailyUsd, totalDailyUsd, updatedBy, updatedAt |
 | `UsageAlert` | 7 | id, day, scope, label, thresholdUsd, costUsd, createdAt |
 | `Feedback` | 8 | id, companyId, kind, page, text, handledAt, createdAt, company |
+| `ErrorEvent` | 8 | id, fingerprint, message, path, method, routeType, digest, createdAt |
+| `LlmCreditSetting` | 6 | id, balanceUsd, balanceAt, alertBelowUsd, updatedBy, updatedAt |
 
 ## Variables d'environnement lues par le code
 
 Seuls les noms figurent ici. Les valeurs vivent dans Vercel et dans le fichier `.env` local, jamais dans le dépôt.
 
-`ADMIN_EMAILS`, `APP_BASE_URL`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POOL_MAX`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SERVICE_MAIL_FROM`, `SERVICE_SMTP_URL`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
+`ADMIN_EMAILS`, `APP_BASE_URL`, `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, `DATABASE_POOL_MAX`, `DATABASE_POSTGRES_URL`, `DATABASE_PRISMA_DATABASE_URL`, `DATABASE_URL`, `GITHUB_REF_NAME`, `GITHUB_REPOSITORY`, `GITHUB_SHA`, `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_PLACES_API_KEY`, `GOOGLE_TOKEN_ENCRYPTION_KEY`, `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_TOKEN_ENCRYPTION_KEY`, `META_APP_ID`, `META_APP_SECRET`, `META_LOGIN_CONFIG_ID`, `META_TOKEN_ENCRYPTION_KEY`, `MIGRATE_ON_DEPLOY`, `NEXT_RUNTIME`, `NODE_ENV`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OUTREACH_EMAIL_PROVIDER_API_KEY`, `SERVICE_MAIL_FROM`, `SERVICE_SMTP_URL`, `SESSION_SECRET`, `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`
 
 ## Tests
 
