@@ -144,6 +144,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/companies/direction` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/direction/route.ts) |
 | `/api/companies/outreach` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/outreach/route.ts) |
 | `/api/companies` | PATCH, GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
+| `/api/credits` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/credits/route.ts) |
 | `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
 | `/api/facebook-page` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook-page/route.ts) |
 | `/api/facebook/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook/disconnect/route.ts) |
@@ -155,6 +156,9 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/health` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/health/route.ts) |
 | `/api/leads/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/leads/[id]/route.ts) |
 | `/api/linkedin/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/linkedin/disconnect/route.ts) |
+| `/api/missions/[id]/transition` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/transition/route.ts) |
+| `/api/missions/catalogue` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/catalogue/route.ts) |
+| `/api/missions` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/route.ts) |
 | `/api/oauth/gmail/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/gmail/callback/route.ts) |
 | `/api/oauth/gmail/start` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/gmail/start/route.ts) |
 | `/api/oauth/google/callback` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/oauth/google/callback/route.ts) |
@@ -177,11 +181,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 62 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 66 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 19 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -209,6 +213,8 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `Feedback` | 8 | id, companyId, kind, page, text, handledAt, createdAt, company |
 | `ErrorEvent` | 8 | id, fingerprint, message, path, method, routeType, digest, createdAt |
 | `LlmCreditSetting` | 6 | id, balanceUsd, balanceAt, alertBelowUsd, updatedBy, updatedAt |
+| `Mission` | 22 | id, companyId, template, channel, stopRuleDays, title, outcome, originalOutcome, … |
+| `CreditLedger` | 10 | id, companyId, delta, kind, label, missionId, balanceAfter, createdAt, … |
 
 ## Variables d'environnement lues par le code
 
