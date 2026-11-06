@@ -171,6 +171,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/google-place` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/google-place/route.ts) |
 | `/api/health` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/health/route.ts) |
 | `/api/ideas/[id]` | DELETE | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/ideas/[id]/route.ts) |
+| `/api/journal/export` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/journal/export/route.ts) |
 | `/api/leads/[id]` | PATCH | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/leads/[id]/route.ts) |
 | `/api/linkedin/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/linkedin/disconnect/route.ts) |
 | `/api/missions/[id]/content` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/content/route.ts) |
