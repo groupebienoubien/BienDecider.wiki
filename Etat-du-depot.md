@@ -85,6 +85,9 @@ Une PR qui touche l'un de ces chemins exige l'approbation de l'autre fondateur (
 | `/admin/risques` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/admin/risques/page.tsx) |
 | `/atelier/[id]` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/atelier/[id]/page.tsx) |
 | `/atelier` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/atelier/page.tsx) |
+| `/bienvenue/compte` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/bienvenue/compte/page.tsx) |
+| `/bienvenue/missions` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/bienvenue/missions/page.tsx) |
+| `/bienvenue` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/bienvenue/page.tsx) |
 | `/canaux` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/canaux/page.tsx) |
 | `/cgu` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/cgu/page.tsx) |
 | `/cockpit` | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/cockpit/page.tsx) |
@@ -147,6 +150,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/auth/reset-password` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/reset-password/route.ts) |
 | `/api/auth/signup` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/signup/route.ts) |
 | `/api/auth/verify-email` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/auth/verify-email/route.ts) |
+| `/api/bienvenue` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/bienvenue/route.ts) |
 | `/api/channel-access` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/channel-access/route.ts) |
 | `/api/co-ceo/message` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/message/route.ts) |
 | `/api/co-ceo/messages` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/co-ceo/messages/route.ts) |
@@ -202,11 +206,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`, `20261106100000_workspace_v52_journal`, `20261106110000_bascule_v52`, `20261106120000_mission_contents`, `20261106130000_publications_delegation`, `20261106140000_paul_contextes`, `20261106150000_publication_cancelled_by`, `20261106160000_channel_access`, `20261107090000_partnership_agencies`, `20261107120000_mission_report_decision`, `20261107130000_idees`, `20261107140000_provenance_missions`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`, `20261106100000_workspace_v52_journal`, `20261106110000_bascule_v52`, `20261106120000_mission_contents`, `20261106130000_publications_delegation`, `20261106140000_paul_contextes`, `20261106150000_publication_cancelled_by`, `20261106160000_channel_access`, `20261107090000_partnership_agencies`, `20261107120000_mission_report_decision`, `20261107130000_idees`, `20261107140000_provenance_missions`, `20261107150000_parcours_entree`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 75 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 81 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 22 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -247,6 +251,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `SitePage` | 10 | id, companyId, missionId, slug, title, body, versionNumber, publishedAt, … |
 | `ChannelRollout` | 4 | channel, openToAll, updatedBy, updatedAt |
 | `ChannelAccess` | 8 | id, companyId, channel, status, requestedAt, grantedAt, grantedBy, company |
+| `OnboardingDraft` | 9 | id, tokenHash, step, profile, ambition, profileConfirmed, diagnosticReady, createdAt, … |
 
 ## Variables d'environnement lues par le code
 
