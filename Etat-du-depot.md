@@ -31,6 +31,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:sources` | `playwright test tests/sources.spec.ts --workers=1` |
 | `npm run test:security` | `playwright test tests/security.spec.ts --workers=1` |
 | `npm run test:session` | `node --experimental-strip-types --test tests/session-token.test.mjs` |
+| `npm run test:brand-kit` | `node --experimental-strip-types --test tests/brand-kit.test.mjs` |
 | `npm run test:voice` | `node --experimental-strip-types --test tests/voice.test.mjs tests/chat-stream.test.mjs tests/chat-format.test.mjs` |
 | `npm run test:database-url` | `node --experimental-strip-types --test tests/database-url.test.mjs` |
 | `npm run postinstall` | `prisma generate` |
@@ -164,12 +165,14 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/companies` | PATCH, GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/companies/route.ts) |
 | `/api/contents/[id]/diffusion` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/contents/[id]/diffusion/route.ts) |
 | `/api/contents/[id]` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/contents/[id]/route.ts) |
+| `/api/contents/[id]/visuel` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/contents/[id]/visuel/route.ts) |
 | `/api/credits` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/credits/route.ts) |
 | `/api/cron/drafts` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/drafts/route.ts) |
 | `/api/cron/publications` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/publications/route.ts) |
 | `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
 | `/api/delegation` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/delegation/route.ts) |
 | `/api/entreprise/ambition` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/ambition/route.ts) |
+| `/api/entreprise/marque` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/marque/route.ts) |
 | `/api/facebook-page` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook-page/route.ts) |
 | `/api/facebook/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook/disconnect/route.ts) |
 | `/api/facebook/page` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook/page/route.ts) |
@@ -210,11 +213,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`, `20261106100000_workspace_v52_journal`, `20261106110000_bascule_v52`, `20261106120000_mission_contents`, `20261106130000_publications_delegation`, `20261106140000_paul_contextes`, `20261106150000_publication_cancelled_by`, `20261106160000_channel_access`, `20261107090000_partnership_agencies`, `20261107120000_mission_report_decision`, `20261107130000_idees`, `20261107140000_provenance_missions`, `20261107150000_parcours_entree`, `20261107160000_analyse_brouillon`, `20261107170000_ambition_interpretee`, `20261108100000_mission_agent_risque`, `20261108110000_origines_profil`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`, `20261106100000_workspace_v52_journal`, `20261106110000_bascule_v52`, `20261106120000_mission_contents`, `20261106130000_publications_delegation`, `20261106140000_paul_contextes`, `20261106150000_publication_cancelled_by`, `20261106160000_channel_access`, `20261107090000_partnership_agencies`, `20261107120000_mission_report_decision`, `20261107130000_idees`, `20261107140000_provenance_missions`, `20261107150000_parcours_entree`, `20261107160000_analyse_brouillon`, `20261107170000_ambition_interpretee`, `20261108100000_mission_agent_risque`, `20261108110000_origines_profil`, `20261109100000_marque_confirmee`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 84 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 90 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 22 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -248,8 +251,8 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `MissionDecision` | 8 | id, missionId, choice, publicationCount, reportId, createdAt, mission, report |
 | `CreditLedger` | 10 | id, companyId, delta, kind, label, missionId, balanceAfter, createdAt, … |
 | `JournalEntry` | 8 | id, companyId, missionId, code, actor, params, createdAt, company |
-| `MissionContent` | 16 | id, companyId, missionId, channel, format, currentNumber, validatedNumber, validatedAt, … |
-| `ContentVersion` | 11 | id, contentId, number, title, body, author, note, rejectedAt, … |
+| `MissionContent` | 17 | id, companyId, missionId, channel, format, currentNumber, validatedNumber, validatedAt, … |
+| `ContentVersion` | 12 | id, contentId, number, title, body, author, note, rejectedAt, … |
 | `Publication` | 25 | id, companyId, missionId, contentId, versionNumber, title, channel, channelLabel, … |
 | `PublicationRecipient` | 12 | id, publicationId, leadId, name, email, status, externalId, failureReason, … |
 | `SitePage` | 10 | id, companyId, missionId, slug, title, body, versionNumber, publishedAt, … |
