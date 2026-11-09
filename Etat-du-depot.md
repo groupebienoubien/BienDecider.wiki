@@ -165,6 +165,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/contents/[id]/diffusion` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/contents/[id]/diffusion/route.ts) |
 | `/api/contents/[id]` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/contents/[id]/route.ts) |
 | `/api/credits` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/credits/route.ts) |
+| `/api/cron/drafts` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/drafts/route.ts) |
 | `/api/cron/publications` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/publications/route.ts) |
 | `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
 | `/api/delegation` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/delegation/route.ts) |
