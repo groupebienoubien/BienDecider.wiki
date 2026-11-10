@@ -33,6 +33,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:session` | `node --experimental-strip-types --test tests/session-token.test.mjs` |
 | `npm run test:brand-kit` | `node --experimental-strip-types --test tests/brand-kit.test.mjs tests/photo-rules.test.mjs` |
 | `npm run test:mesures` | `node --experimental-strip-types --test tests/visit-trace.test.mjs tests/activation.test.mjs` |
+| `npm run test:findings` | `node --experimental-strip-types --test tests/findings-rules.test.mjs` |
 | `npm run test:voice` | `node --experimental-strip-types --test tests/voice.test.mjs tests/chat-stream.test.mjs tests/chat-format.test.mjs` |
 | `npm run test:database-url` | `node --experimental-strip-types --test tests/database-url.test.mjs` |
 | `npm run postinstall` | `prisma generate` |
@@ -176,6 +177,8 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/cron/weekly-review` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/cron/weekly-review/route.ts) |
 | `/api/delegation` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/delegation/route.ts) |
 | `/api/entreprise/ambition` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/ambition/route.ts) |
+| `/api/entreprise/capacite` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/capacite/route.ts) |
+| `/api/entreprise/constats/[id]/correction` | POST, DELETE | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/constats/[id]/correction/route.ts) |
 | `/api/entreprise/marque/logo` | POST, DELETE | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/marque/logo/route.ts) |
 | `/api/entreprise/marque` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/entreprise/marque/route.ts) |
 | `/api/facebook-page` | GET, POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/facebook-page/route.ts) |
@@ -192,6 +195,7 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 | `/api/linkedin/disconnect` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/linkedin/disconnect/route.ts) |
 | `/api/missions/[id]/content` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/content/route.ts) |
 | `/api/missions/[id]/decision` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/decision/route.ts) |
+| `/api/missions/[id]/reexamen` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/reexamen/route.ts) |
 | `/api/missions/[id]/report` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/report/route.ts) |
 | `/api/missions/[id]/transition` | POST | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/[id]/transition/route.ts) |
 | `/api/missions/catalogue` | GET | [source](https://github.com/groupebienoubien/BienDecider/blob/main/src/app/api/missions/catalogue/route.ts) |
@@ -218,11 +222,11 @@ Toute nouvelle route doit être déclarée dans `tests/security.spec.ts` quand c
 
 ## Modèle de données
 
-Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`, `20261106100000_workspace_v52_journal`, `20261106110000_bascule_v52`, `20261106120000_mission_contents`, `20261106130000_publications_delegation`, `20261106140000_paul_contextes`, `20261106150000_publication_cancelled_by`, `20261106160000_channel_access`, `20261107090000_partnership_agencies`, `20261107120000_mission_report_decision`, `20261107130000_idees`, `20261107140000_provenance_missions`, `20261107150000_parcours_entree`, `20261107160000_analyse_brouillon`, `20261107170000_ambition_interpretee`, `20261108100000_mission_agent_risque`, `20261108110000_origines_profil`, `20261109100000_marque_confirmee`, `20261109110000_photo_visuel`, `20261109130000_logo_marque`, `20261109140000_trace_visites`.
+Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/blob/main/prisma/schema.prisma). Migrations versionnées : `0_init`, `20261012183000_proposal_rejection_reason`, `20261012210000_uncovered_request`, `20261013120000_linkedin_authorization`, `20261014100000_session_version`, `20261014220000_proposal_versions`, `20261015100000_agent_runs`, `20261015200000_lead_followup`, `20261016100000_auth_throttle`, `20261018180000_plan_themes_audit_sources`, `20261020211409_plan_item_outcome`, `20261022120000_agent_run_failure_reason`, `20261023100000_paul_pending_action`, `20261023120000_company_owner_name`, `20261024100000_run_cap_indexes`, `20261024120000_proposal_revision`, `20261024140000_action_plan_item_updated_at`, `20261024160000_chat_message_limits`, `20261024180000_action_plan_launch_extras`, `20261024190000_site_photos`, `20261025120000_google_place_sources`, `20261025150000_facebook_page_link`, `20261026120000_proposal_revision_note`, `20261105120000_signup_control`, `20261105160000_email_verification`, `20261105180000_company_suspension`, `20261105190000_usage_alerts`, `20261105200000_feedback`, `20261105210000_ops_monitoring`, `20261106090000_missions_credits`, `20261106100000_workspace_v52_journal`, `20261106110000_bascule_v52`, `20261106120000_mission_contents`, `20261106130000_publications_delegation`, `20261106140000_paul_contextes`, `20261106150000_publication_cancelled_by`, `20261106160000_channel_access`, `20261107090000_partnership_agencies`, `20261107120000_mission_report_decision`, `20261107130000_idees`, `20261107140000_provenance_missions`, `20261107150000_parcours_entree`, `20261107160000_analyse_brouillon`, `20261107170000_ambition_interpretee`, `20261108100000_mission_agent_risque`, `20261108110000_origines_profil`, `20261109100000_marque_confirmee`, `20261109110000_photo_visuel`, `20261109130000_logo_marque`, `20261109140000_trace_visites`, `20261109150000_correction_constats`.
 
 | Table | Champs | Premiers champs |
 |---|---|---|
-| `Company` | 91 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
+| `Company` | 93 | id, ownerEmail, passwordHash, sessionVersion, dailyAgentRunLimit, monthlyAgentRunLimit, dailyChatMessageLimit, monthlyChatMessageLimit, … |
 | `LinkedInAuthorization` | 7 | stateHash, companyId, company, sessionHash, nonce, redirectUri, expiresAt |
 | `Lead` | 22 | id, companyId, company, proposalId, proposal, name, reason, publicContact, … |
 | `UsageEvent` | 13 | id, companyId, company, agentRunId, agentRun, agent, model, inputTokens, … |
@@ -233,7 +237,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `ChatMessage` | 8 | id, companyId, company, role, content, contextKey, createdAt, pendingActions |
 | `PaulPendingAction` | 11 | id, companyId, company, chatMessageId, chatMessage, type, payload, status, … |
 | `SitePhoto` | 10 | id, companyId, company, url, pathname, alt, width, height, … |
-| `AuditFinding` | 16 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
+| `AuditFinding` | 21 | id, companyId, company, category, title, content, whatWorks, toImprove, … |
 | `SourceRead` | 12 | id, companyId, company, agentRunId, agentRun, source, target, subject, … |
 | `ChannelConnection` | 9 | id, companyId, company, channel, status, accessToken, refreshToken, expiresAt, … |
 | `AgentProposal` | 22 | id, companyId, company, agentRunId, agentRun, agent, kind, title, … |
@@ -250,7 +254,7 @@ Source : [prisma/schema.prisma](https://github.com/groupebienoubien/BienDecider/
 | `Feedback` | 8 | id, companyId, kind, page, text, handledAt, createdAt, company |
 | `ErrorEvent` | 8 | id, fingerprint, message, path, method, routeType, digest, createdAt |
 | `LlmCreditSetting` | 6 | id, balanceUsd, balanceAt, alertBelowUsd, updatedBy, updatedAt |
-| `Mission` | 31 | id, companyId, template, channel, stopRuleDays, title, outcome, originalOutcome, … |
+| `Mission` | 32 | id, companyId, template, channel, stopRuleDays, title, outcome, originalOutcome, … |
 | `Idea` | 6 | id, companyId, text, createdAt, convertedMissionId, company |
 | `MissionReport` | 10 | id, missionId, qualifiedLeads, meetings, signedRevenue, note, publicationCount, createdAt, … |
 | `MissionDecision` | 8 | id, missionId, choice, publicationCount, reportId, createdAt, mission, report |
