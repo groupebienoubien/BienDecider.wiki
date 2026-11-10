@@ -1,1 +1,1 @@
-Wiki généré depuis le commit [`2497301`](https://github.com/groupebienoubien/BienDecider/commit/2497301dac20b62705359576bd9ea8d2d7ac4b8e) de `main`, du 2026-11-09. Ne pas modifier ici : [comment corriger une page](Home#corriger-une-page).
+Wiki généré depuis le commit [`06fab2d`](https://github.com/groupebienoubien/BienDecider/commit/06fab2ddbf69b59bee5f73040d550482bf7baa9b) de `main`, du 2026-11-10. Ne pas modifier ici : [comment corriger une page](Home#corriger-une-page).
