@@ -33,6 +33,7 @@ Cette page est calculée depuis le code à chaque fusion sur `main`. Elle dit ce
 | `npm run test:session` | `node --experimental-strip-types --test tests/session-token.test.mjs` |
 | `npm run test:brand-kit` | `node --experimental-strip-types --test tests/brand-kit.test.mjs tests/photo-rules.test.mjs` |
 | `npm run test:mesures` | `node --experimental-strip-types --test tests/visit-trace.test.mjs tests/activation.test.mjs` |
+| `npm run test:mission-form-errors` | `node --experimental-strip-types --test tests/mission-form-errors.test.mjs` |
 | `npm run test:findings` | `node --experimental-strip-types --test tests/findings-rules.test.mjs` |
 | `npm run test:intelligence` | `node --experimental-strip-types --test tests/onboarding-intelligence-rules.test.mjs` |
 | `npm run test:public-sources` | `node --experimental-strip-types --test tests/public-sources.test.mjs` |
